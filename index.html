@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillMap AI — AI-powered skill gap analyzer developed by Danish Rajput. Helps students identify missing skills and get personalized career roadmaps for placement readiness.">
+  <meta name="author" content="Danish Rajput">
+  <title>SkillMap AI — Skill Gap Analyzer for Students</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BACKGROUND ORBS -->
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <div id="app">
+
+    <!-- ═══════════════════════════════ FORM SCREEN ═══════════════════════════ -->
+    <div class="screen active" id="s-form">
+
+      <!-- NAV BAR -->
+      <nav class="navbar">
+        <div class="nav-brand">
+          <div class="nav-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <span>SkillMap <strong>AI</strong></span>
+        </div>
+        <div class="nav-badge">🎓 MDC Minor Degree · 3rd Year</div>
+      </nav>
+
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-pill">
+          <span class="pill-dot"></span>
+          AI-Powered Placement &amp; Job Match Analytics
+        </div>
+        <h1 class="hero-title">
+          Discover Your<br>
+          <span class="gradient-text">Skill Gap</span> with Real AI
+        </h1>
+        <p class="hero-sub">
+          Evaluate your placement readiness across 6 tech domains, or paste any LinkedIn job posting to see how you stack up against top hiring companies.
+        </p>
+        <div class="hero-stats">
+          <div class="hstat"><span>Real AI</span><small>Live Engine</small></div>
+          <div class="hstat-div"></div>
+          <div class="hstat"><span>6+</span><small>Career Domains</small></div>
+          <div class="hstat-div"></div>
+          <div class="hstat"><span>LinkedIn</span><small>Company Match</small></div>
+        </div>
+      </div>
+
+      <!-- MODE SWITCHER -->
+      <div class="mode-switch-wrap">
+        <div class="mode-switch">
+          <button class="mode-btn active" id="m-btn-domain" onclick="switchMode('domain')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+            Career Domain Analyzer
+          </button>
+          <button class="mode-btn" id="m-btn-company" onclick="switchMode('company')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+            Target Company &amp; LinkedIn Match
+          </button>
+        </div>
+      </div>
+
+      <!-- FORM CARD: DOMAIN ANALYZER -->
+      <div class="form-card" id="form-domain-card">
+        <div class="form-card-header">
+          <h2>Student Profile Evaluation</h2>
+          <p>Analyze readiness against industry benchmarks for your chosen career track</p>
+        </div>
+
+        <div class="form-body">
+          <div class="form-section">
+            <div class="section-label">
+              <span class="section-num">01</span> Personal Info
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="f-name">Full Name</label>
+                <input id="f-name" type="text" placeholder="e.g. Danish Rajput" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="f-branch">Branch &amp; Year</label>
+                <input id="f-branch" type="text" placeholder="e.g. B.Tech CSE, 3rd Year">
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="f-domain">Target Career Domain</label>
+                <select id="f-domain">
+                  <option value="Data Science / ML">🤖 Data Science / ML</option>
+                  <option value="Full Stack Web Dev">🌐 Full Stack Web Dev</option>
+                  <option value="Backend / DevOps">⚙️ Backend / DevOps</option>
+                  <option value="Android / Mobile Dev">📱 Android / Mobile Dev</option>
+                  <option value="Cybersecurity">🔐 Cybersecurity</option>
+                  <option value="Cloud Computing">☁️ Cloud Computing</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-cgpa">CGPA / Percentage</label>
+                <input id="f-cgpa" type="number" step="0.1" min="0" max="100" placeholder="e.g. 8.2">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-label">
+              <span class="section-num">02</span> Skills &amp; Experience
+            </div>
+            <div class="field">
+              <label for="f-skills">Skills You Know <span class="label-hint">comma-separated</span></label>
+              <input id="f-skills" type="text" placeholder="Python, SQL, React, Git, Machine Learning...">
+            </div>
+            <div class="field">
+              <label for="f-projects">Projects <span class="label-hint">describe briefly</span></label>
+              <textarea id="f-projects" placeholder="e.g. E-commerce site using MERN stack, Sentiment analysis using Python..."></textarea>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="f-certs">Certifications</label>
+                <input id="f-certs" placeholder="Google Data Analytics, AWS Cloud...">
+              </div>
+              <div class="field">
+                <label for="f-coding">Coding Activity</label>
+                <input id="f-coding" placeholder="LeetCode 250, Codeforces 1200...">
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-exp">Internship / Experience</label>
+              <input id="f-exp" placeholder="6-month ML intern at TechCorp, or 'None'">
+            </div>
+          </div>
+
+          <button class="btn-analyze" id="btn-analyze" onclick="submitProfile()">
+            <span id="btn-text">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;vertical-align:middle">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              Analyze My Skill Gap with AI
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- FORM CARD: COMPANY & LINKEDIN MATCH -->
+      <div class="form-card" id="form-company-card" style="display:none;">
+        <div class="form-card-header">
+          <h2>Target Company &amp; Job Match Analyzer</h2>
+          <p>Compare your student profile directly against specific company requirements or LinkedIn postings</p>
+        </div>
+
+        <div class="form-body">
+          <div class="form-section">
+            <div class="section-label">
+              <span class="section-num">01</span> Company &amp; Role Details
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="c-company">Target Company Name</label>
+                <input id="c-company" type="text" placeholder="e.g. Google, Amazon, Microsoft, TCS, Infosys">
+              </div>
+              <div class="field">
+                <label for="c-role">Target Job Role</label>
+                <input id="c-role" type="text" placeholder="e.g. Software Engineer, Data Scientist, Cloud Associate">
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-url">LinkedIn Profile or Job URL <span class="label-hint">optional</span></label>
+              <input id="c-url" type="url" placeholder="e.g. https://www.linkedin.com/jobs/view/39482910... or company page">
+            </div>
+            <div class="field">
+              <label for="c-desc">Job Description &amp; Requirements <span class="label-hint">paste from LinkedIn / careers page</span></label>
+              <textarea id="c-desc" rows="5" placeholder="Paste the job requirements, responsibilities, or skills required from LinkedIn or the company careers site (or leave empty for AI auto-analysis of standard hiring benchmarks)..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-label">
+              <span class="section-num">02</span> Your Current Profile
+            </div>
+            <div class="field">
+              <label for="c-skills">Your Current Skills <span class="label-hint">comma-separated</span></label>
+              <input id="c-skills" type="text" placeholder="Python, SQL, React, Git, DSA, Docker...">
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="c-projects">Key Projects</label>
+                <input id="c-projects" type="text" placeholder="e.g. AI Chatbot, MERN Full Stack App">
+              </div>
+              <div class="field">
+                <label for="c-cgpa">CGPA</label>
+                <input id="c-cgpa" type="number" step="0.1" placeholder="e.g. 8.2">
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-analyze" id="btn-analyze-company" onclick="submitCompanyProfile()">
+            <span id="btn-company-text">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;vertical-align:middle">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+              Analyze Company Fit with AI
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="page-footer">
+        <p>
+          Developed by <strong style="color:#a78bfa">Danish Rajput</strong>
+          &nbsp;·&nbsp; MDC Minor Degree — 3rd Year Project
+          &nbsp;·&nbsp; AI-Based Skill Gap Analyzer for Students
+        </p>
+      </footer>
+    </div>
+
+    <!-- ══════════════════════════════ LOADING SCREEN ══════════════════════════ -->
+    <div class="screen" id="s-loading">
+      <div class="loading-scene">
+        <div class="loading-card">
+          <div class="ai-brain">
+            <div class="brain-ring ring1"></div>
+            <div class="brain-ring ring2"></div>
+            <div class="brain-ring ring3"></div>
+            <div class="brain-core">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="loading-title">AI is analyzing your profile</h3>
+          <p class="loading-msg" id="loading-msg">Connecting to AI Engine...</p>
+          <div class="loading-bar-wrap">
+            <div class="loading-bar" id="loading-bar"></div>
+          </div>
+          <div class="loading-steps" id="loading-steps">
+            <div class="lstep active" id="ls1">📋 Reading inputs &amp; requirements</div>
+            <div class="lstep" id="ls2">🔍 Scanning technical gaps</div>
+            <div class="lstep" id="ls3">📊 Computing readiness &amp; fit score</div>
+            <div class="lstep" id="ls4">🗺️ Generating personalized roadmap</div>
+            <div class="lstep" id="ls5">✅ Finalizing AI report</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ DOMAIN RESULT SCREEN ═════════════════════ -->
+    <div class="screen" id="s-result">
+
+      <!-- RESULT NAV -->
+      <nav class="navbar result-nav">
+        <div class="nav-brand">
+          <div class="nav-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <span>SkillMap <strong>AI</strong></span>
+        </div>
+        <button class="btn-back" onclick="goBack()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Re-analyze
+        </button>
+      </nav>
+
+      <!-- RESULT HERO BANNER -->
+      <div class="result-banner">
+        <div class="result-banner-left">
+          <div class="result-name-row">
+            <div class="avatar" id="r-avatar">A</div>
+            <div>
+              <h2 id="r-name">—</h2>
+              <p id="r-meta">—</p>
+            </div>
+          </div>
+          <div class="readiness-row">
+            <span class="readiness-label-badge" id="r-label-badge">—</span>
+            <span id="r-summary-short" class="readiness-tagline">—</span>
+          </div>
+          <div class="ai-live-badge">
+            <span class="dot"></span>
+            Real AI Engine Evaluated
+          </div>
+        </div>
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#scoreGrad)" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"
+              id="score-ring-circle" transform="rotate(-90 60 60)"/>
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#a78bfa"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-ring-inner">
+            <div class="score-val" id="r-score">—</div>
+            <div class="score-lbl">Readiness</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- METRIC CARDS -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="mc-icon" style="background:rgba(251,191,36,0.15);color:#f59e0b">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="mc-content">
+            <div class="mc-val" id="r-gaps">—</div>
+            <div class="mc-label">Skill Gaps Found</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-icon" style="background:rgba(52,211,153,0.15);color:#10b981">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="mc-content">
+            <div class="mc-val mc-role" id="r-role">—</div>
+            <div class="mc-label">Best Role Match</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-icon" style="background:rgba(99,102,241,0.15);color:#6366f1">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="mc-content">
+            <div class="mc-val" id="r-fit">—</div>
+            <div class="mc-label">Role Fit Score</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-icon" style="background:rgba(239,68,68,0.15);color:#ef4444">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="mc-content">
+            <div class="mc-val" id="r-time">—</div>
+            <div class="mc-label">Weeks to Ready</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs-wrap">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" onclick="switchTab(this,'t-overview')" id="tab-overview">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </button>
+          <button class="tab" role="tab" onclick="switchTab(this,'t-gaps')" id="tab-gaps">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Skill Gaps
+          </button>
+          <button class="tab" role="tab" onclick="switchTab(this,'t-plan')" id="tab-plan">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Learning Plan
+          </button>
+          <button class="tab" role="tab" onclick="switchTab(this,'t-roadmap')" id="tab-roadmap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Roadmap
+          </button>
+          <button class="tab" role="tab" onclick="switchTab(this,'t-certs')" id="tab-certs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Certifications
+          </button>
+        </div>
+      </div>
+
+      <!-- ── OVERVIEW TAB ── -->
+      <div class="tab-content active" id="t-overview">
+        <div class="content-grid">
+          <div class="result-card">
+            <div class="rc-header">
+              <h3>Domain Performance</h3>
+              <span class="rc-sub">Score across skill areas</span>
+            </div>
+            <div id="r-domain-bars"></div>
+          </div>
+          <div class="result-card">
+            <div class="rc-header">
+              <h3>AI Summary</h3>
+              <span class="rc-sub">Your profile analysis</span>
+            </div>
+            <p id="r-summary" class="summary-text"></p>
+            <div class="rc-header" style="margin-top:20px">
+              <h3>Skill Tags</h3>
+              <span class="rc-sub">Green = strong · Orange = weak · Red = missing</span>
+            </div>
+            <div id="r-gap-tags" class="tags-wrap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GAPS TAB ── -->
+      <div class="tab-content" id="t-gaps">
+        <div class="content-grid">
+          <div class="result-card gap-critical">
+            <div class="rc-header">
+              <h3>🚨 Critical Gaps</h3>
+              <span class="rc-sub">Must-have skills for placement</span>
+            </div>
+            <div id="r-critical-gaps"></div>
+          </div>
+          <div class="result-card gap-weak">
+            <div class="rc-header">
+              <h3>⚠️ Weak Areas</h3>
+              <span class="rc-sub">Skills that need strengthening</span>
+            </div>
+            <div id="r-weak-gaps"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PLAN TAB ── -->
+      <div class="tab-content" id="t-plan">
+        <div class="result-card">
+          <div class="rc-header">
+            <h3>📚 Personalized Learning Plan</h3>
+            <span class="rc-sub">Curated resources for your domain</span>
+          </div>
+          <div id="r-recs" class="recs-list"></div>
+        </div>
+      </div>
+
+      <!-- ── ROADMAP TAB ── -->
+      <div class="tab-content" id="t-roadmap">
+        <div class="result-card">
+          <div class="rc-header">
+            <h3>🗺️ Placement Roadmap</h3>
+            <span class="rc-sub">Step-by-step path to job readiness</span>
+          </div>
+          <div id="r-roadmap" class="roadmap-list"></div>
+        </div>
+      </div>
+
+      <!-- ── CERTS TAB ── -->
+      <div class="tab-content" id="t-certs">
+        <div class="result-card">
+          <div class="rc-header">
+            <h3>🏆 Recommended Certifications</h3>
+            <span class="rc-sub">Industry-recognized credentials to boost your profile</span>
+          </div>
+          <div id="r-certs" class="certs-grid"></div>
+        </div>
+      </div>
+
+    </div>
+    <!-- /s-result -->
+
+    <!-- ══════════════════════════════ COMPANY MATCH RESULT SCREEN ═════════════ -->
+    <div class="screen" id="s-company-result">
+
+      <!-- RESULT NAV -->
+      <nav class="navbar result-nav">
+        <div class="nav-brand">
+          <div class="nav-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <span>SkillMap <strong>AI</strong> · Company Match</span>
+        </div>
+        <button class="btn-back" onclick="goBack()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Analyze Another Company
+        </button>
+      </nav>
+
+      <!-- RESULT HERO BANNER -->
+      <div class="result-banner">
+        <div class="result-banner-left">
+          <div class="result-name-row">
+            <div class="avatar" id="cr-avatar" style="background:linear-gradient(135deg, #0284c7, #38bdf8)">🏢</div>
+            <div>
+              <h2 id="cr-company-role">—</h2>
+              <p id="cr-meta">Company Fit &amp; Gap Evaluation</p>
+            </div>
+          </div>
+          <div class="readiness-row">
+            <span class="readiness-label-badge badge-ready" id="cr-status-badge">—</span>
+            <span id="cr-focus-text" class="readiness-tagline">—</span>
+          </div>
+          <div class="ai-live-badge">
+            <span class="dot"></span>
+            Real AI Analysis Active
+          </div>
+        </div>
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#compScoreGrad)" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"
+              id="comp-score-ring-circle" transform="rotate(-90 60 60)"/>
+            <defs>
+              <linearGradient id="compScoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-ring-inner">
+            <div class="score-val" id="cr-score">—</div>
+            <div class="score-lbl">Match Fit</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 QUICK METRICS -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="mc-icon" style="background:rgba(56,189,248,0.15);color:#38bdf8">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="mc-content">
+            <div class="mc-val" id="crm-score">—</div>
+            <div class="mc-label">Company Fit</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-icon" style="background:rgba(52,211,153,0.15);color:#10b981">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="mc-content">
+            <div class="mc-val" id="crm-matched">—</div>
+            <div class="mc-label">Skills Matched</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-icon" style="background:rgba(239,68,68,0.15);color:#ef4444">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="mc-content">
+            <div class="mc-val" id="crm-missing">—</div>
+            <div class="mc-label">Skills to Learn</div>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-icon" style="background:rgba(251,191,36,0.15);color:#f59e0b">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="mc-content">
+            <div class="mc-val">30 Days</div>
+            <div class="mc-label">Target Plan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 TABS FOR SIMPLIFIED COMPANY SECTIONS -->
+      <div class="tabs-wrap">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" onclick="switchCompTab(this,'ct-overview')" id="ctab-overview">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </button>
+          <button class="tab" role="tab" onclick="switchCompTab(this,'ct-gaps')" id="ctab-gaps">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Skill Gaps
+          </button>
+          <button class="tab" role="tab" onclick="switchCompTab(this,'ct-resume')" id="ctab-resume">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Resume &amp; Projects
+          </button>
+          <button class="tab" role="tab" onclick="switchCompTab(this,'ct-rounds')" id="ctab-rounds">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Interview Rounds
+          </button>
+          <button class="tab" role="tab" onclick="switchCompTab(this,'ct-plan')" id="ctab-plan">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            30-Day Plan
+          </button>
+        </div>
+      </div>
+
+      <!-- ── SECTION 1: OVERVIEW ── -->
+      <div class="comp-tab-content active" id="ct-overview">
+        <div class="content-grid">
+          <div class="result-card">
+            <div class="rc-header">
+              <h3>🎯 Company Hiring Focus</h3>
+              <span class="rc-sub">What this company prioritizes</span>
+            </div>
+            <div style="background:rgba(56,189,248,0.08);border-left:3px solid var(--accent);padding:14px 16px;border-radius:6px;margin-bottom:16px;">
+              <p id="cr-overview-focus" style="font-size:13px;color:var(--text);line-height:1.6;"></p>
+            </div>
+            <div class="rc-header">
+              <h3>📝 Simple Summary</h3>
+              <span class="rc-sub">Where you stand right now</span>
+            </div>
+            <p id="cr-simple-summary" class="summary-text" style="font-size:13px;"></p>
+          </div>
+          <div class="result-card">
+            <div class="rc-header">
+              <h3>💬 AI Coach Verdict</h3>
+              <span class="rc-sub">Direct advice for placement</span>
+            </div>
+            <div style="background:rgba(124,58,237,0.1);border-left:3px solid var(--primary-light);padding:16px;border-radius:8px;margin-bottom:16px;">
+              <strong style="color:var(--primary-light);display:block;margin-bottom:6px;font-size:13px;">Final Recommendation:</strong>
+              <p id="cr-verdict-box" style="font-size:13px;color:var(--text);line-height:1.6;"></p>
+            </div>
+            <div style="padding:12px;background:rgba(255,255,255,0.02);border:1px solid var(--glass-border);border-radius:8px;">
+              <span style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;font-weight:700;">Target Role Tip:</span>
+              <p style="font-size:12px;color:var(--text-2);margin-top:4px;">Practice typing clean code without using autocomplete to prepare for screen-sharing interview rounds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SECTION 2: SKILL GAPS ── -->
+      <div class="comp-tab-content" id="ct-gaps" style="display:none;">
+        <div class="content-grid">
+          <div class="result-card">
+            <div class="rc-header">
+              <h3>✅ Matching Skills Found</h3>
+              <span class="rc-sub">Skills from your profile that fit this role</span>
+            </div>
+            <div id="cr-matching-skills" class="tags-wrap" style="margin-top:10px;"></div>
+          </div>
+          <div class="result-card gap-critical">
+            <div class="rc-header">
+              <h3>🚨 Skills You Need to Learn</h3>
+              <span class="rc-sub">Key requirements you are currently lacking</span>
+            </div>
+            <div id="cr-missing-skills" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SECTION 3: RESUME & PROJECTS ── -->
+      <div class="comp-tab-content" id="ct-resume" style="display:none;">
+        <div class="result-card">
+          <div class="rc-header">
+            <h3>💼 What to Put on Your Resume &amp; Projects</h3>
+            <span class="rc-sub">Actionable checklist to get shortlisted by recruiters</span>
+          </div>
+          <div id="cr-resume-checklist" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- ── SECTION 4: INTERVIEW ROUNDS ── -->
+      <div class="comp-tab-content" id="ct-rounds" style="display:none;">
+        <div class="result-card">
+          <div class="rc-header">
+            <h3>🎯 Expected Interview Stages</h3>
+            <span class="rc-sub">Step-by-step breakdown of how this company screens candidates</span>
+          </div>
+          <div id="cr-interview-rounds" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- ── SECTION 5: 30-DAY PLAN ── -->
+      <div class="comp-tab-content" id="ct-plan" style="display:none;">
+        <div class="result-card">
+          <div class="rc-header">
+            <h3>📅 Simplified 30-Day Preparation Plan</h3>
+            <span class="rc-sub">Day-by-day roadmap broken into 3 simple 10-day phases</span>
+          </div>
+          <div id="cr-action-plan" class="action-plan-grid"></div>
+        </div>
+      </div>
+
+    </div>
+    <!-- /s-company-result -->
+
+  </div>
+  <!-- /app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
